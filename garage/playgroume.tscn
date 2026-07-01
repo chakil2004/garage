@@ -1,0 +1,205 @@
+[gd_scene load_steps=14 format=3 uid="uid://81w0gedcngr1"]
+
+[ext_resource type="PackedScene" uid="uid://i05cqiuj6mm2" path="res://player.tscn" id="1_rn7uf"]
+[ext_resource type="Texture2D" uid="uid://db7iw0jeytytb" path="res://image/fond_garage.png" id="2_lxnko"]
+[ext_resource type="PackedScene" uid="uid://kmpo7ikmq12d" path="res://objet_1.tscn" id="3_v3ai2"]
+[ext_resource type="Texture2D" uid="uid://cl8u8mu2hfu8j" path="res://image/pixel_art_car__phoenix_firebird-removebg-preview.png" id="4_gjxln"]
+[ext_resource type="Script" uid="uid://bvtypr1tvw8t0" path="res://player/scripts/pc_menu.gd" id="5_04k86"]
+[ext_resource type="Texture2D" uid="uid://bfwu2yqwlsu7o" path="res://image/menupng.png" id="5_ik5ky"]
+[ext_resource type="Texture2D" uid="uid://bo3uaxslcdx5g" path="res://image/Capture d'écran 2026-01-20 202905.png" id="6_04k86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3ai2"]
+size = Vector2(473, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hs4ok"]
+size = Vector2(5.1132, 3.65704)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjxln"]
+size = Vector2(84, 101)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkehw"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_in50x"]
+font_size = 11
+font_color = Color(0.0142752, 0.0142752, 0.0142752, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkyem"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="playgroume" type="Node2D"]
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.10352e-05
+offset_top = 1.0
+offset_right = 1920.0
+offset_bottom = 1081.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.246759, 0.246759)
+texture = ExtResource("2_lxnko")
+
+[node name="mur" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mur"]
+position = Vector2(237.5, 39.5)
+shape = SubResource("RectangleShape2D_v3ai2")
+
+[node name="pc" parent="." instance=ExtResource("3_v3ai2")]
+position = Vector2(98, -42)
+
+[node name="voiture2" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="voiture2"]
+position = Vector2(388, 172)
+scale = Vector2(0.188, 0.188)
+texture = ExtResource("4_gjxln")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="voiture2"]
+visible = false
+position = Vector2(387.831, 170)
+rotation = -3.14159
+scale = Vector2(17.6674, 9.84402)
+shape = SubResource("RectangleShape2D_hs4ok")
+
+[node name="player" parent="." instance=ExtResource("1_rn7uf")]
+position = Vector2(230, 117)
+
+[node name="attente1" type="StaticBody2D" parent="."]
+position = Vector2(30, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attente1"]
+position = Vector2(32, 37.5)
+shape = SubResource("RectangleShape2D_gjxln")
+
+[node name="PcMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_right = 367.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_04k86")
+
+[node name="TextureRect" type="TextureRect" parent="PcMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ik5ky")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PcMenu/TextureRect"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 280.0
+offset_bottom = 212.0
+
+[node name="Panel2" type="Panel" parent="PcMenu/TextureRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mkehw")
+
+[node name="Label" type="Label" parent="PcMenu/TextureRect/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -10.0
+offset_right = 65.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-126, 97)
+text = "voiture"
+label_settings = SubResource("LabelSettings_in50x")
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="PcMenu/TextureRect/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_kkyem")
+text = "envoier"
+
+[node name="Panel" type="Panel" parent="PcMenu/TextureRect/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mkehw")
+
+[node name="Label" type="Label" parent="PcMenu/TextureRect/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -10.0
+offset_right = 65.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-126, 97)
+text = "voiture"
+label_settings = SubResource("LabelSettings_in50x")
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="PcMenu/TextureRect/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_kkyem")
+text = "envoier"
+
+[node name="Button" type="Button" parent="PcMenu"]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 45.0
+offset_right = 277.0
+offset_bottom = 56.0
+
+[node name="TextureRect" type="TextureRect" parent="PcMenu/Button"]
+layout_mode = 0
+offset_right = 15.0
+offset_bottom = 11.0
+texture = ExtResource("6_04k86")
+expand_mode = 1
+stretch_mode = 5

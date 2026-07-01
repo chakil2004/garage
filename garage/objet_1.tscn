@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://kmpo7ikmq12d"]
+
+[ext_resource type="Texture2D" uid="uid://d3lnmv0qtbl3v" path="res://image/PC.png" id="1_j7pij"]
+[ext_resource type="Script" uid="uid://b2ssl1lqr4be6" path="res://player/scripts/pc.gd" id="2_a8dcm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7pij"]
+size = Vector2(40, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8dcm"]
+size = Vector2(62, 49)
+
+[node name="objet_1" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(241, 117)
+scale = Vector2(0.077106, 0.077106)
+texture = ExtResource("1_j7pij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(237, 117.5)
+shape = SubResource("RectangleShape2D_j7pij")
+
+[node name="ZoneInteraction" type="Area2D" parent="."]
+position = Vector2(237, 117.5)
+script = ExtResource("2_a8dcm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneInteraction"]
+position = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_a8dcm")
