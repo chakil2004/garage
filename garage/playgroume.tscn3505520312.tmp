@@ -1,0 +1,426 @@
+[gd_scene load_steps=30 format=3 uid="uid://81w0gedcngr1"]
+
+[ext_resource type="PackedScene" uid="uid://i05cqiuj6mm2" path="res://player.tscn" id="1_rn7uf"]
+[ext_resource type="Texture2D" uid="uid://db7iw0jeytytb" path="res://image/fond_garage.png" id="2_lxnko"]
+[ext_resource type="Texture2D" uid="uid://c4o6jcgtgqwi1" path="res://image/etager-objet (1).png" id="2_s4mof"]
+[ext_resource type="PackedScene" uid="uid://kmpo7ikmq12d" path="res://objet_1.tscn" id="3_v3ai2"]
+[ext_resource type="Texture2D" uid="uid://cl8u8mu2hfu8j" path="res://image/pixel_art_car__phoenix_firebird-removebg-preview.png" id="4_gjxln"]
+[ext_resource type="Texture2D" uid="uid://cyyfxtf1330tg" path="res://image/outil.png" id="4_s4mof"]
+[ext_resource type="Script" uid="uid://bvtypr1tvw8t0" path="res://player/scripts/pc_menu.gd" id="5_04k86"]
+[ext_resource type="Texture2D" uid="uid://bfwu2yqwlsu7o" path="res://image/menupng.png" id="5_ik5ky"]
+[ext_resource type="Texture2D" uid="uid://bo3uaxslcdx5g" path="res://image/Capture d'écran 2026-01-20 202905.png" id="6_04k86"]
+[ext_resource type="Script" uid="uid://cr7p4l0dgwqij" path="res://player/scripts/car.gd" id="7_kkyem"]
+[ext_resource type="Script" uid="uid://b3nweseb17288" path="res://player/scripts/car_area.gd" id="8_mkehw"]
+[ext_resource type="Texture2D" uid="uid://bvsts4uhusag8" path="res://image/car2.png" id="9_2pe77"]
+[ext_resource type="Texture2D" uid="uid://cqfqhbr71vjic" path="res://image/loading.png" id="9_5echq"]
+[ext_resource type="Script" uid="uid://by86ny7in2fta" path="res://player/scripts/car_menu.gd" id="10_e8mv1"]
+[ext_resource type="Texture2D" uid="uid://d02e14nc6obpk" path="res://image/car3.png" id="10_jti2l"]
+[ext_resource type="Texture2D" uid="uid://bqbl6cr0s7td7" path="res://image/car5.png" id="11_4fxf4"]
+[ext_resource type="Texture2D" uid="uid://c572oevglsqk" path="res://image/table-outil.png" id="12_s4mof"]
+[ext_resource type="Script" uid="uid://bsm5j5x3a4213" path="res://player/scripts/car_2.gd" id="14_jti2l"]
+[ext_resource type="Texture2D" uid="uid://c8jqe62mjvyef" path="res://image/danger.png" id="14_rlos8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3ai2"]
+size = Vector2(473, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4mof"]
+size = Vector2(461.98, 250.55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8mv1"]
+size = Vector2(131, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkyem"]
+size = Vector2(135, 54)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rlos8"]
+texture = ExtResource("9_5echq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5echq"]
+bg_color = Color(0.19242, 0.690989, 0.582948, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjxln"]
+size = Vector2(84, 101)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkehw"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_in50x"]
+font_size = 11
+font_color = Color(0.0142752, 0.0142752, 0.0142752, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkyem"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="playgroume" type="Node2D"]
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.10352e-05
+offset_top = 1.0
+offset_right = 1920.0
+offset_bottom = 1081.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.246759, 0.246759)
+texture = ExtResource("2_lxnko")
+
+[node name="mur" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mur"]
+position = Vector2(237.5, 39.5)
+shape = SubResource("RectangleShape2D_v3ai2")
+
+[node name="Danger" type="Sprite2D" parent="."]
+position = Vector2(228, 24)
+rotation = 0.222301
+scale = Vector2(0.232558, 0.232558)
+texture = ExtResource("14_rlos8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(229, 84.2974)
+scale = Vector2(0.0974069, 0.0974069)
+shape = SubResource("RectangleShape2D_s4mof")
+
+[node name="etager" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(229, 70)
+scale = Vector2(0.0974069, 0.0974069)
+texture = ExtResource("2_s4mof")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(216, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(234.5, 85.7974)
+scale = Vector2(0.0974069, 0.0974069)
+shape = SubResource("RectangleShape2D_s4mof")
+
+[node name="etager" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(234.785, 82.1501)
+scale = Vector2(0.174611, 0.174611)
+texture = ExtResource("12_s4mof")
+
+[node name="etager3" type="Sprite2D" parent="."]
+position = Vector2(441, 51)
+scale = Vector2(0.136826, 0.133322)
+texture = ExtResource("4_s4mof")
+
+[node name="pc" parent="." instance=ExtResource("3_v3ai2")]
+position = Vector2(98, -42)
+
+[node name="Car" type="StaticBody2D" parent="."]
+script = ExtResource("7_kkyem")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car"]
+position = Vector2(389.5, 171)
+shape = SubResource("RectangleShape2D_e8mv1")
+
+[node name="car1" type="Sprite2D" parent="Car"]
+visible = false
+position = Vector2(390, 172)
+scale = Vector2(0.2545, 0.2545)
+texture = ExtResource("4_gjxln")
+
+[node name="car2" type="Sprite2D" parent="Car"]
+visible = false
+position = Vector2(387.936, 171.023)
+rotation = -1.56694
+scale = Vector2(0.318835, 0.410508)
+texture = ExtResource("9_2pe77")
+
+[node name="car3" type="Sprite2D" parent="Car"]
+position = Vector2(387, 172)
+scale = Vector2(0.211277, 0.201691)
+texture = ExtResource("10_jti2l")
+
+[node name="car4" type="Sprite2D" parent="Car"]
+visible = false
+position = Vector2(386, 172)
+scale = Vector2(0.225543, 0.237772)
+texture = ExtResource("11_4fxf4")
+
+[node name="InteractArea" type="Area2D" parent="Car"]
+collision_layer = 2
+script = ExtResource("8_mkehw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car/InteractArea"]
+position = Vector2(388.5, 171)
+shape = SubResource("RectangleShape2D_kkyem")
+
+[node name="RepairGauge" type="ProgressBar" parent="Car"]
+visible = false
+offset_left = 324.0
+offset_top = 87.0
+offset_right = 455.0
+offset_bottom = 160.0
+theme_override_styles/background = SubResource("StyleBoxTexture_rlos8")
+
+[node name="RepairGauge2" type="ProgressBar" parent="Car"]
+offset_left = 332.0
+offset_top = 118.0
+offset_right = 426.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 9
+theme_override_styles/background = SubResource("StyleBoxFlat_5echq")
+
+[node name="bar" type="Sprite2D" parent="Car/RepairGauge2"]
+position = Vector2(44, 7)
+scale = Vector2(0.0968071, 0.0968071)
+texture = ExtResource("9_5echq")
+
+[node name="Car2" type="StaticBody2D" parent="."]
+position = Vector2(-1, 64)
+script = ExtResource("14_jti2l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car2"]
+position = Vector2(389.5, 171)
+shape = SubResource("RectangleShape2D_e8mv1")
+
+[node name="car1" type="Sprite2D" parent="Car2"]
+visible = false
+position = Vector2(390, 172)
+scale = Vector2(0.2545, 0.2545)
+texture = ExtResource("4_gjxln")
+
+[node name="car2" type="Sprite2D" parent="Car2"]
+visible = false
+position = Vector2(387.936, 171.023)
+rotation = -1.56694
+scale = Vector2(0.318835, 0.410508)
+texture = ExtResource("9_2pe77")
+
+[node name="car3" type="Sprite2D" parent="Car2"]
+position = Vector2(387, 172)
+scale = Vector2(0.211277, 0.201691)
+texture = ExtResource("10_jti2l")
+
+[node name="car4" type="Sprite2D" parent="Car2"]
+visible = false
+position = Vector2(386, 172)
+scale = Vector2(0.225543, 0.237772)
+texture = ExtResource("11_4fxf4")
+
+[node name="InteractArea" type="Area2D" parent="Car2"]
+collision_layer = 2
+script = ExtResource("8_mkehw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car2/InteractArea"]
+position = Vector2(388.5, 171)
+shape = SubResource("RectangleShape2D_kkyem")
+
+[node name="RepairGauge" type="ProgressBar" parent="Car2"]
+visible = false
+offset_left = 324.0
+offset_top = 87.0
+offset_right = 455.0
+offset_bottom = 160.0
+theme_override_styles/background = SubResource("StyleBoxTexture_rlos8")
+
+[node name="RepairGauge2" type="ProgressBar" parent="Car2"]
+offset_left = 332.0
+offset_top = 118.0
+offset_right = 426.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 9
+theme_override_styles/background = SubResource("StyleBoxFlat_5echq")
+
+[node name="bar" type="Sprite2D" parent="Car2/RepairGauge2"]
+position = Vector2(44, 7)
+scale = Vector2(0.0968071, 0.0968071)
+texture = ExtResource("9_5echq")
+
+[node name="player" parent="." instance=ExtResource("1_rn7uf")]
+position = Vector2(230, 117)
+
+[node name="attente1" type="StaticBody2D" parent="."]
+position = Vector2(30, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attente1"]
+position = Vector2(32, 37.5)
+shape = SubResource("RectangleShape2D_gjxln")
+
+[node name="PcMenu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_right = 367.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_04k86")
+
+[node name="TextureRect" type="TextureRect" parent="PcMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 1.0
+offset_right = 39.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ik5ky")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PcMenu/TextureRect"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 280.0
+offset_bottom = 212.0
+
+[node name="Panel2" type="Panel" parent="PcMenu/TextureRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mkehw")
+
+[node name="Label" type="Label" parent="PcMenu/TextureRect/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -10.0
+offset_right = 65.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-126, 97)
+text = "voiture"
+label_settings = SubResource("LabelSettings_in50x")
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="PcMenu/TextureRect/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_kkyem")
+text = "envoier"
+
+[node name="Panel" type="Panel" parent="PcMenu/TextureRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mkehw")
+
+[node name="Label" type="Label" parent="PcMenu/TextureRect/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -10.0
+offset_right = 65.5
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-126, 97)
+text = "voiture"
+label_settings = SubResource("LabelSettings_in50x")
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="PcMenu/TextureRect/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_kkyem")
+text = "envoier"
+
+[node name="Button" type="Button" parent="PcMenu"]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 45.0
+offset_right = 277.0
+offset_bottom = 56.0
+
+[node name="TextureRect" type="TextureRect" parent="PcMenu/Button"]
+layout_mode = 0
+offset_right = 15.0
+offset_bottom = 11.0
+texture = ExtResource("6_04k86")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CarMenu" type="Control" parent="." node_paths=PackedStringArray("car")]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 45.0
+offset_bottom = 46.0
+script = ExtResource("10_e8mv1")
+car = NodePath("../Car")
+
+[node name="Panel" type="Panel" parent="CarMenu"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 28.0
+offset_right = 435.0
+offset_bottom = 239.0
+
+[node name="Label" type="Label" parent="CarMenu"]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 44.0
+offset_right = 282.0
+offset_bottom = 74.0
+text = "A reparer :"
+
+[node name="Button" type="Button" parent="CarMenu"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 195.0
+offset_right = 416.0
+offset_bottom = 226.0
+text = "Reparer"
+
+[node name="Label2" type="Label" parent="CarMenu"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 84.0
+offset_right = 243.0
+offset_bottom = 159.0
+text = "- Pneu
+- Bla 
+- Blib"
+
+[node name="Label3" type="Label" parent="CarMenu"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 201.0
+offset_right = 148.0
+offset_bottom = 224.0
+text = "Estimation :"
+
+[connection signal="pressed" from="CarMenu/Button" to="CarMenu" method="_on_reparer_pressed"]

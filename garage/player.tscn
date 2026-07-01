@@ -1,0 +1,157 @@
+[gd_scene load_steps=14 format=3 uid="uid://i05cqiuj6mm2"]
+
+[ext_resource type="Texture2D" uid="uid://ulwts1gmfxdf" path="res://player/priest-NESW.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://c3egohkxwlpef" path="res://player/scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bqr8om72h6kb3" path="res://image/idle.png" id="3_i3pqv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mepwl"]
+radius = 9.21954
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("time:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_2hs0m"]
+resource_name = "down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.197971, 0.400975, 0.600624, 0.803629, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 7, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "idle_down"
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+resource_name = "left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.204682, 0.395942, 0.602302, 0.798595, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 10, 11, 10, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_dw050"]
+resource_name = "right"
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.197971, 0.399298, 0.598947, 0.800273, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 4, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_b26j0"]
+resource_name = "time"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("time:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+resource_name = "up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.201327, 0.404331, 0.597269, 0.800273, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b26j0"]
+_data = {
+&"RESET": SubResource("Animation_hqtel"),
+&"down": SubResource("Animation_2hs0m"),
+&"idle": SubResource("Animation_onrkg"),
+&"idle_down": SubResource("Animation_i3pqv"),
+&"left": SubResource("Animation_1jxqw"),
+&"right": SubResource("Animation_dw050"),
+&"time": SubResource("Animation_b26j0"),
+&"up": SubResource("Animation_sweqy")
+}
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 17)
+shape = SubResource("CircleShape2D_mepwl")
+one_way_collision_margin = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(3, 3.33786e-06)
+scale = Vector2(1.33333, 1.33333)
+texture = ExtResource("1_4flbx")
+hframes = 3
+vframes = 4
+
+[node name="time" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(3, 5)
+scale = Vector2(0.0955401, 0.0955401)
+texture = ExtResource("3_i3pqv")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_b26j0")
+}
